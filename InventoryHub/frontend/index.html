@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InventoryHub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>InventoryHub</h1>
+    <p>Simple product and stock manager</p>
+  </header>
+
+  <main class="container">
+    <div id="message" class="message hidden" role="status"></div>
+
+    <section class="card">
+      <h2 id="formTitle">Add Product</h2>
+      <form id="productForm" novalidate>
+        <input type="hidden" id="productId" />
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" maxlength="100" placeholder="e.g. Rice 5kg" />
+        </div>
+        <div class="form-row">
+          <label for="price">Price (PKR)</label>
+          <input type="number" id="price" min="0" step="any" placeholder="e.g. 1450" />
+        </div>
+        <div class="form-row">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" min="0" step="1" placeholder="e.g. 20" />
+        </div>
+        <div class="buttons">
+          <button type="submit" id="saveBtn" class="btn primary">Add Product</button>
+          <button type="button" id="cancelBtn" class="btn hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search products..." />
+        <label class="check">
+          <input type="checkbox" id="lowStockOnly" />
+          Low stock only
+        </label>
+      </div>
+
+      <p id="countInfo" class="count-info"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price (PKR)</th>
+              <th>Quantity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productList"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
